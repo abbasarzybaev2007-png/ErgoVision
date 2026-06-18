@@ -1,0 +1,206 @@
+\documentclass[9pt,a4paper]{article}
+\usepackage[margin=1cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{parskip}
+\usepackage{booktabs}
+
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{6pt}
+\setlength{\columnseprule}{0.3pt}
+
+\renewcommand{\section}[1]{\vspace{3pt}\noindent{\small\bfseries\sffamily #1}\vspace{1pt}\hrule\vspace{2pt}}
+
+\begin{document}
+\begin{multicols}{2}
+
+% ============================================================
+\section{Световые волны}
+
+Плоская монохроматическая волна:
+\[ E(x,t)=E_0\cos(\omega t - kx + \varphi_0) \]
+
+$\omega=2\pi\nu=2\pi/T$ — цикл.\,частота;\quad $k=2\pi/\lambda$ — волновое число
+
+$v=\lambda\nu=\omega/k$ — фазовая скорость
+
+Показатель преломления: $n=c/v$;\quad $n=\sqrt{\varepsilon}$
+
+В среде: $\lambda_\text{ср}=\lambda/n$;\quad частота не меняется.
+
+Оптическая длина пути: $L=n\ell$;\quad набег фазы $=\tfrac{2\pi}{\lambda}L$
+
+Интенсивность: $I\propto E_0^2$
+
+% ============================================================
+\section{Интерференция — сложение волн}
+
+Две волны одной частоты с разностью фаз $\delta=\varphi_2-\varphi_1$:
+\[ E_0^2 = E_{01}^2+E_{02}^2+2E_{01}E_{02}\cos\delta \]
+\[ I = I_1+I_2+2\sqrt{I_1 I_2}\cos\delta \]
+
+Когерентные волны: $\delta=\mathrm{const}$. \quad Некогерентные: $\langle\cos\delta\rangle=0\Rightarrow I=I_1+I_2$.
+
+\textbf{Оптическая разность хода:}
+\[ \Delta = L_2 - L_1 = n_2\ell_2 - n_1\ell_1, \qquad \delta=\frac{2\pi}{\lambda}\Delta \]
+
+\textbf{Условия интерференции:}
+\[
+\Delta=m\lambda \;\text{(макс.)},\quad
+\Delta=\!\left(m+\tfrac{1}{2}\right)\!\lambda\;\text{(мин.)}
+\]
+$m=0,\pm1,\pm2,\ldots$
+
+\textbf{Скачок фазы на $\pi$} при отражении от среды с бо\-льшим $n$ $\Leftrightarrow$ добавка $+\lambda/2$ к $\Delta$.
+
+Если один луч испытал такое отражение — добавляем $\lambda/2$; если оба или ни одного — нет.
+
+% ============================================================
+\section{Опыт Юнга (деление волнового фронта)}
+
+Две щели с расстоянием $d$, экран на расстоянии $\ell$:
+\[ \Delta = d\sin\theta \approx d\,\frac{x}{\ell} \]
+\[ x_m = m\,\frac{\lambda\ell}{d}\;\text{(макс.)},\quad
+   x_m = \!\left(m+\tfrac{1}{2}\right)\!\frac{\lambda\ell}{d}\;\text{(мин.)} \]
+
+Ширина полосы: $\displaystyle\Delta x = \frac{\lambda\ell}{d}$
+
+\textbf{Бипризма Френеля:} расстояние между мнимыми источниками
+$d = 2a(n-1)\theta$ ($a$ — расстояние от источника до призмы).
+
+\textbf{Зеркало Ллойда:} центральная полоса тёмная (скачок фазы при отражении).
+
+% ============================================================
+\section{Тонкие плёнки (деление амплитуды)}
+
+Плёнка толщины $d$, показатель $n$, угол падения $\theta$:
+\[ \Delta = 2d\sqrt{n^2-\sin^2\theta} + \frac{\lambda}{2} \]
+
+При нормальном падении ($\theta=0$):
+$\Delta = 2dn + \tfrac{\lambda}{2}$
+
+\textbf{Полосы равного наклона} — плоскопараллельная пластинка,
+$\Delta$ зависит от $\theta$; наблюдаются в фокусе линзы.
+
+\textbf{Полосы равной толщины} — клин,
+$\Delta$ меняется вдоль клина; локализованы на поверхности.
+
+% ============================================================
+\section{Кольца Ньютона}
+
+Зазор $h=r^2/(2R)$ (сфера радиуса $R$ на плоскости).
+
+$\Delta = 2h + \lambda/2 = r^2/R + \lambda/2$
+
+\[
+r_m^\text{тёмн} = \sqrt{m R\lambda},\quad m=0,1,2,\ldots
+\]
+\[
+r_m^\text{светл} = \sqrt{\!\left(m-\tfrac{1}{2}\right)\!R\lambda},\quad m=1,2,3,\ldots
+\]
+При зазоре с веществом $n$: заменить $\lambda\to\lambda/n$ (или $R\lambda\to R\lambda/n$).
+
+% ============================================================
+\section{Когерентность}
+
+Временная когерентность: $l_\text{ког}=c\tau_\text{ког}$;\quad $\tau_\text{ког}\approx 1/\Delta\nu$
+
+Критерий Рэлея: $x_{\max}(\lambda_1)=x_{\min}(\lambda_2)$
+
+% ============================================================
+\section{Дифракция. Принцип Гюйгенса–Френеля}
+
+Каждая точка волнового фронта — источник вторичных сферических волн;
+результирующее поле — их интерференция.
+
+\textbf{Зоны Френеля.} Радиус $m$-й зоны:
+\[
+R_m^2 = \frac{m\lambda ab}{a+b} = \frac{m\lambda}{1/a+1/b}
+\]
+($a$ — расстояние до источника, $b$ — до точки наблюдения)
+
+Число зон в отверстии радиуса $R$:
+$m = R^2\!\left(\dfrac{1}{a}+\dfrac{1}{b}\right)/\lambda$
+
+% ============================================================
+\section{Дифракционная решётка}
+
+Период $d$; нормальное падение, угол дифракции $\varphi$:
+\[ d\sin\varphi = m\lambda,\quad m=0,\pm1,\pm2,\ldots \]
+
+Максимальный порядок: $m_{\max}=\lfloor d/\lambda\rfloor$
+
+Угловая дисперсия: $D=dm/d\lambda = m/(d\cos\varphi)$
+
+Разрешающая способность: $\mathcal{R}=\lambda/\delta\lambda=mN$ ($N$ — число щелей)
+
+% ============================================================
+\section{Поляризация}
+
+\textbf{Виды поляризации:}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Линейная: $\mathbf{E}$ колеблется вдоль одной прямой.
+  \item Круговая: $A_1=A_2$, $\delta=\pm\pi/2$.
+  \item Эллиптическая: $E_x=A_1\cos\omega t$, $E_y=A_2\cos(\omega t+\alpha)$.
+  \item Естественный свет: все направления равновероятны ($P=0$).
+\end{itemize}
+
+Степень поляризации:
+\[P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}\]
+
+% ============================================================
+\section{Закон Малюса}
+
+Линейно поляризованный свет $I_0$, угол между полем и осью $\alpha$:
+\[I = I_0\cos^2\alpha\]
+
+Естественный свет через поляризатор: $I=\tfrac{1}{2}I_\text{ест}$
+
+Два поляризатора: $I=\tfrac{1}{2}I_\text{ест}\cos^2\varphi$
+
+% ============================================================
+\section{Угол Брюстера}
+
+При $\theta_B+\psi=\pi/2$ отражённый луч полностью поляризован ($s$-компонента).
+\[\operatorname{tg}\theta_B = \frac{n_2}{n_1}\]
+
+% ============================================================
+\section{Формулы Френеля}
+
+$\theta$ — угол падения, $\psi$ — угол преломления ($n_1\sin\theta=n_2\sin\psi$):
+
+\[
+r_s=\frac{n_1\cos\theta - n_2\cos\psi}{n_1\cos\theta + n_2\cos\psi},\qquad
+r_p=\frac{n_2\cos\theta - n_1\cos\psi}{n_2\cos\theta + n_1\cos\psi}
+\]
+\[
+d_s=\frac{2n_1\cos\theta}{n_1\cos\theta+n_2\cos\psi},\qquad
+d_p=\frac{2n_1\cos\theta}{n_2\cos\theta+n_1\cos\psi}
+\]
+
+$R=|r|^2$;\quad $T=1-R$ (прозрачная среда);\quad $T_\text{точн}=\frac{n_2\cos\psi}{n_1\cos\theta}|d|^2$
+
+При $\theta=\theta_B$: числитель $r_p=0$ ($p$-компонента не отражается).
+
+При малых углах: $\rho=\left(\dfrac{n-1}{n+1}\right)^2$ (для $n=1.5$: $\rho\approx4\%$)
+
+% ============================================================
+\section{Двойное лучепреломление}
+
+Одноосный кристалл: обыкновенный ($o$) и необыкновенный ($e$) лучи.
+$e$-луч имеет другую скорость и поляризацию ($\mathbf{E}\perp$ оси кристалла для $o$, $\mathbf{E}\parallel$ главному сечению для $e$).
+
+\textbf{Пластинка $\lambda/2$:} сдвиг фазы на $\pi$ — меняет ориентацию плоскости поляризации.
+
+\textbf{Пластинка $\lambda/4$:} сдвиг фазы на $\pi/2$ — линейная $\leftrightarrow$ круговая (эллиптическая).
+
+Разность хода: $\Delta=(n_e-n_o)d$
+
+Для $\lambda/4$: $\Delta=\lambda/4$, т.е. $d=\lambda/[4(n_e-n_o)]$
+
+\end{multicols}
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[9pt,a4paper]{article}
+\usepackage[margin=0.9cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{parskip}
+
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{5pt}
+\setlength{\columnseprule}{0.3pt}
+
+% Compact section header
+\newcommand{\csec}[1]{%
+  \vspace{3pt}\noindent{\small\bfseries\sffamily #1}\vspace{1pt}\hrule\vspace{2pt}}
+
+\begin{document}
+\begin{multicols}{2}
+
+%=============================================================
+\csec{16. Электрический ток}
+
+\textbf{Сила тока и плотность:}
+\[ I = \frac{dq}{dt}, \quad j = \frac{dI}{dS_\perp}, \quad I = \int_S \mathbf{j}\,dS \]
+
+Носители двух знаков:
+$I = \dfrac{dq^+}{dt} + \dfrac{|dq^-|}{dt}$;\quad
+$\mathbf{j} = e^+n^+\mathbf{u}^+ + |e^-|n^-\mathbf{u}^-$
+
+\textbf{Уравнение непрерывности:}
+\[ \nabla\mathbf{j} = -\frac{\partial\rho}{\partial t} \]
+Стационарный ток: $\nabla\mathbf{j}=0$, $\displaystyle\oint_S \mathbf{j}\,dS = 0$
+
+\textbf{ЭДС:}
+\[ \mathcal{E} = \frac{A}{q},\quad U_{12}=\varphi_1-\varphi_2+\mathcal{E}_{12} \]
+
+\textbf{Закон Ома:}
+\[ I = \frac{U}{R},\quad R = \rho_\text{уд}\frac{l}{S},\quad \mathbf{j}=\sigma\mathbf{E}=\frac{\mathbf{E}}{\rho_\text{уд}} \]
+$\mathbf{j}=en\mathbf{u}$;\quad подвижность: $u=\mu E$;\quad $\sigma = en\mu$
+
+\textbf{Правила Кирхгофа:}
+\[ \sum_k I_k = 0\;\text{(узел)},\qquad \sum_k I_k R_k = \sum_k \mathcal{E}_k\;\text{(контур)} \]
+
+\textbf{Мощность и закон Джоуля–Ленца:}
+\[ P=UI,\quad Q=RI^2t,\quad dQ=\rho_\text{уд} j^2\,dV\,dt \]
+
+\textbf{Источник с внутренним сопротивлением:}
+\[ I = \frac{\mathcal{E}}{R_\text{in}+R_\text{н}},\quad \eta = \frac{IR_\text{н}^2}{\mathcal{E}I}=\frac{R_\text{н}}{R_\text{in}+R_\text{н}} \]
+
+\textbf{Теорема Тевенена:} любой источник $\equiv$ $V_\text{th}$ последовательно с $R_\text{th}$.\\
+$V_\text{th}$ = напряжение на разомкнутых клеммах; $R_\text{th} = V_\text{th}/I_\text{кз}$
+
+\textbf{Теорема Нортона:} любой источник $\equiv$ $I_\text{no}$ параллельно с $R_\text{no}$.\\
+$I_\text{no}$ = ток к.з.; $R_\text{no}=V_\text{xx}/I_\text{no}$
+
+\textbf{Источник тока} ($R_\text{н}\ll R_\text{in}$): ток в нагрузке $\approx$ const.\\
+\textbf{Источник напряжения} ($R_\text{н}\gg R_\text{in}$): напряжение $\approx$ const.
+
+%=============================================================
+\csec{20. Переменный ток}
+
+\textbf{Квазистационарность:} $\tau = l/c \ll T$ (СВЧ: $\tau \gg T$)
+
+\textbf{Элементы в AC цепи:}
+
+\begin{tabular}{@{}lll@{}}
+Резистор & $U_R = I_m R\cos\omega t$ & $Z_R = R$ \\[2pt]
+Конденсатор & $I = C\,dU/dt$ & $Z_C = -j/(\omega C)$ \\
+ & $I_m = \omega C U_m$, опережает & \\[2pt]
+Индуктивность & $\mathcal{E}_\text{инд}=-L\,dI/dt$ & $Z_L = j\omega L$ \\
+ & $I_m = U_m/(\omega L)$, отстаёт &
+\end{tabular}
+
+\textbf{Импедансы:}\quad $Z_C = -j/(\omega C)$;\quad $Z_L = j\omega L$
+
+\textbf{Закон Ома (комплексный):}
+\[ \tilde{I} = \frac{\tilde{U}}{Z},\quad Z_\text{посл}=\sum Z_k,\quad \frac{1}{Z_\text{пар}}=\sum\frac{1}{Z_k} \]
+
+\textbf{Последовательный RLC:}
+\[ I = \frac{U_0}{R+j\!\left(\omega L - \dfrac{1}{\omega C}\right)} \]
+
+\textbf{Мощность в AC цепи:}
+\[ W_\text{ср} = \tfrac{1}{2}U_m I_m\cos\varphi = U_\text{д}I_\text{д}\cos\varphi \]
+\[ U_\text{д} = \frac{U_m}{\sqrt{2}},\quad I_\text{д} = \frac{I_m}{\sqrt{2}}\quad (220\,\text{В} = U_\text{д}) \]
+
+\textbf{Колебательный контур} ($LC$, без потерь):
+\[ \ddot{q}+\omega_0^2 q=0,\quad \omega_0=\frac{1}{\sqrt{LC}},\quad q=q_m\cos(\omega_0 t+\alpha) \]
+
+\textbf{Затухающие колебания} ($RLC$):
+\[ \ddot{q}+2\beta\dot{q}+\omega_0^2 q=0,\quad \beta=\frac{R}{2L} \]
+\[ q=q_{m0}e^{-\beta t}\cos(\omega t+\alpha),\quad \omega=\sqrt{\omega_0^2-\beta^2} \]
+
+Логарифмический декремент: $\lambda = \ln\dfrac{a(t)}{a(t+T)} = \beta T$
+
+Добротность:
+\[ Q = \frac{1}{R}\sqrt{\frac{L}{C}} = 2\pi\frac{W}{-\Delta W} = \frac{\omega_0}{\Delta\omega} \]
+
+\textbf{Вынужденные колебания} (резонанс тока при $\omega=\omega_0$):
+\[ \omega_\text{рез} = \sqrt{\omega_0^2-2\beta^2} = \sqrt{\frac{1}{LC}-\frac{R^2}{2L^2}} \leqslant \omega_0 \]
+\[ I_{m,\text{рез}} = \frac{U_m}{R},\quad \operatorname{tg}\psi = \frac{2\beta\omega}{\omega_0^2-\omega^2} \]
+
+%=============================================================
+\csec{22. ЭМ волны и СВЧ-линии}
+
+\textbf{Бегущая ЭМ волна:}
+$k=\omega/v$;\quad $v=1/\!\sqrt{\varepsilon\varepsilon_0\mu\mu_0}$
+
+\textbf{Вектор Пойнтинга} (плотность потока энергии):
+$\mathbf{S}=\mathbf{E}\times\mathbf{H}$, $[\text{Вт/м}^2]$
+
+\textbf{Стоячая волна:}
+\[ E_1+E_2 = 2E_m\cos(kx)\cos(\omega t) \]
+Узлы ($E=0$) и пучности чередуются; энергия не переносится.
+
+\textbf{Длинная линия} (погонные $L$, $C$ на ед. длины):
+
+Телеграфные уравнения (без потерь):
+\[ \frac{\partial v}{\partial z}=-L\frac{\partial i}{\partial t},\qquad
+   \frac{\partial i}{\partial z}=-C\frac{\partial v}{\partial t} \]
+
+Волновое уравнение $\Rightarrow$ $V(z) = V_+e^{-jkz}+V_-e^{+jkz}$, $k=\omega\sqrt{LC}$
+
+Волновое сопротивление: $Z_0=\sqrt{L/C}$
+
+Фазовая скорость: $v_\text{ф}=1/\!\sqrt{LC}$
+
+Коэффициент отражения: $\Gamma = \dfrac{Z_L - Z_0}{Z_L + Z_0}$
+
+$\Gamma=0$ (согласование) при $Z_L=Z_0$.
+
+%=============================================================
+\csec{23. Преобразование Фурье}
+
+\textbf{Ряд Фурье} (периодическая $u(t)$, период $T$):
+\[ u(t) = \sum_{n=-\infty}^{+\infty} c_n e^{j2\pi n t/T},\quad
+   c_n = \frac{1}{T}\int_{-T/2}^{T/2} u(t)e^{-j2\pi n t/T}dt \]
+
+\textbf{Прямое преобразование Фурье:}
+\[ U(f) = \int_{-\infty}^{+\infty} u(t)\,e^{-j2\pi ft}\,dt \]
+
+\textbf{Обратное преобразование Фурье:}
+\[ u(t) = \int_{-\infty}^{+\infty} U(f)\,e^{+j2\pi ft}\,df \]
+
+Через $\omega$: $\tilde{U}(\omega) = \int u(t)e^{-j\omega t}dt$; $u(t)=\tfrac{1}{2\pi}\int\tilde{U}e^{j\omega t}d\omega$
+
+\textbf{Прямоугольный импульс} длительности $h_0$, амплитуды $A$:
+\[ U(f) = Ah_0\,\frac{\sin(\pi f h_0)}{\pi f h_0} \]
+Ширина спектра $\sim 1/h_0$ (чем короче импульс, тем шире спектр).
+
+\textbf{Запаздывание:} сдвиг $u(t)\to u(t-t_0)$ $\Rightarrow$ $U(f)\to U(f)\,e^{-j2\pi ft_0}$
+
+(амплитуды не меняются, меняются только фазы линейно по $f$)
+
+\textbf{Дискретизация:}
+\[ \Delta t = \text{шаг},\quad f_N = \frac{1}{2\Delta t}\;\text{(частота Найквиста)} \]
+
+\textbf{Теорема Котельникова–Шеннона:} для точного восстановления сигнала необходимо
+$f_\text{дискр} \geqslant 2f_\text{max}$, иначе возникает aliasing (наложение частот).
+
+\textbf{Тепловой шум} (шум Джонсона–Найквиста):
+$\overline{V^2} = 4k_B T R\,\Delta f$ ($k_B$ — постоянная Больцмана, $\Delta f$ — полоса).
+
+\end{multicols}
+\end{document}
